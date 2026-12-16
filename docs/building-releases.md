@@ -10,15 +10,15 @@ Do these once, in this order. None of them is automated.
 
 0. **Tags.** Only released versions carry tags. `git describe` takes the newest tag, so an older tag never affects `casebook --version`.
 1. **Add the license.** Commit a `LICENSE` file at the repository root (Casebook uses MIT). A release refuses to build without it: the `notices` job fails, and `scripts/package-cli.sh --release` fails, because every archive ships the license.
-2. **Create the Homebrew tap.** Create the public repository `jameskbb/homebrew-tap` with a `Formula/` folder (an empty `Formula/.gitkeep` is enough) and a short README. `brew install jameskbb/tap/casebook` reads `Formula/casebook.rb` from it.
-3. **Create the tap token.** In GitHub, Settings, Developer settings, Fine-grained personal access tokens, create a token with access to the `jameskbb/homebrew-tap` repository only and the permission Contents: Read and write. Save it as the `jameskbb/casebook` repository secret `HOMEBREW_TAP_TOKEN`. Give it an expiry you will notice and renew it before then. Without it, the tap update is skipped with a notice and you update the formula by hand.
+2. **Create the Homebrew tap.** Create the public repository `jameskrape/homebrew-tap` with a `Formula/` folder (an empty `Formula/.gitkeep` is enough) and a short README. `brew install jameskrape/tap/casebook` reads `Formula/casebook.rb` from it.
+3. **Create the tap token.** In GitHub, Settings, Developer settings, Fine-grained personal access tokens, create a token with access to the `jameskrape/homebrew-tap` repository only and the permission Contents: Read and write. Save it as the `jameskrape/casebook` repository secret `HOMEBREW_TAP_TOKEN`. Give it an expiry you will notice and renew it before then. Without it, the tap update is skipped with a notice and you update the formula by hand.
 4. **Optionally add the signing secrets** (see [Signing and notarization](#signing-and-notarization)). Releases build and publish unsigned without them.
 5. **Tag the first release** as described below, review the draft and publish it. Then check the three one-line installs from a clean machine or container:
 
    ```sh
-   curl -fsSL https://raw.githubusercontent.com/jameskbb/casebook/main/scripts/install.sh | sh
-   brew install jameskbb/tap/casebook
-   go install github.com/jameskbb/casebook/cmd/casebook@latest
+   curl -fsSL https://raw.githubusercontent.com/jameskrape/casebook/main/scripts/install.sh | sh
+   brew install jameskrape/tap/casebook
+   go install github.com/jameskrape/casebook/cmd/casebook@latest
    ```
 
    `install.sh` and Homebrew need a **published, non-prerelease** release: GitHub's "latest release" skips drafts and prereleases. `go install ...@latest` needs a pushed `v*` tag on a public repository (the Go module proxy fetches it on first request) and works even before any release is published.
@@ -92,7 +92,7 @@ The jobs check the stamp before packaging anything:
 
 The CLI answers both `casebook --version` and `casebook version` with `casebook <version>` (`casebook version --json` prints `{"version":"<version>"}`). The desktop app shows the same stamped value as the last item of its **Settings** menu, **Version**; choosing it copies `Casebook <version>` for bug reports.
 
-A build that was not stamped, such as `go install github.com/jameskbb/casebook/cmd/casebook@v1.2.3`, reports the module version Go records in its build information instead (`v1.2.3`, or a pseudo-version such as `v0.1.2-0.20261006183454-ecd10f849e61` for an untagged commit; a `go build` in a checkout with uncommitted changes adds `+dirty`). Only builds with no module version at all (`go run`, `-buildvcs=false` without the stamp) report `dev`. The fallback never sets the stamp marker, so `casebook doctor`'s `bundle_version` check and the release checks still see such a build as unstamped. The CI `go` job builds `cmd/casebook` exactly as `go install` does (CGO-free, no linker flags) and runs `casebook --version`.
+A build that was not stamped, such as `go install github.com/jameskrape/casebook/cmd/casebook@v1.2.3`, reports the module version Go records in its build information instead (`v1.2.3`, or a pseudo-version such as `v0.1.2-0.20261006183454-ecd10f849e61` for an untagged commit; a `go build` in a checkout with uncommitted changes adds `+dirty`). Only builds with no module version at all (`go run`, `-buildvcs=false` without the stamp) report `dev`. The fallback never sets the stamp marker, so `casebook doctor`'s `bundle_version` check and the release checks still see such a build as unstamped. The CI `go` job builds `cmd/casebook` exactly as `go install` does (CGO-free, no linker flags) and runs `casebook --version`.
 
 ## Assets
 
@@ -132,9 +132,9 @@ There are three one-line installs of the CLI. None needs administrator rights, a
 
 | Command | What it does |
 |---------|--------------|
-| `curl -fsSL https://raw.githubusercontent.com/jameskbb/casebook/main/scripts/install.sh \| sh` | `scripts/install.sh` (POSIX `sh`, Linux and macOS) finds the latest published release through the `github.com/jameskbb/casebook/releases/latest` redirect (or the GitHub API when only `wget` is installed), downloads `casebook-cli-<version>-<os>-<arch>.tar.gz` and `SHA256SUMS.txt`, refuses to install on a checksum mismatch, and copies `casebook` into `~/.local/bin` (or `$CASEBOOK_INSTALL_DIR`) with an atomic rename. It never uses `sudo` and never edits shell profiles; it prints the `PATH` line to add when the folder is not on `PATH`, then the next step, `casebook setup claude`. `CASEBOOK_VERSION=v1.2.3` pins a release. On Apple Silicon it installs the arm64 build even from a shell running under Rosetta. |
-| `brew install jameskbb/tap/casebook` | The formula in `jameskbb/homebrew-tap` (rendered from `packaging/homebrew/casebook.rb`, see [Homebrew tap](#homebrew-tap)) installs the same archives on macOS and Linux. `casebook setup` records Homebrew's stable `<prefix>/opt/casebook/bin/casebook` link rather than the versioned `Cellar` path, so AI client setup survives `brew upgrade`. |
-| `go install github.com/jameskbb/casebook/cmd/casebook@latest` | Builds the CLI from the module proxy with the user's Go toolchain (go.mod's `go` line; an older Go downloads that toolchain automatically). The CLI is pure Go (`modernc.org/sqlite`), so no C compiler is needed, and it reports the module version (see [Version stamping](#version-stamping)). It lands in `$(go env GOPATH)/bin`. |
+| `curl -fsSL https://raw.githubusercontent.com/jameskrape/casebook/main/scripts/install.sh \| sh` | `scripts/install.sh` (POSIX `sh`, Linux and macOS) finds the latest published release through the `github.com/jameskrape/casebook/releases/latest` redirect (or the GitHub API when only `wget` is installed), downloads `casebook-cli-<version>-<os>-<arch>.tar.gz` and `SHA256SUMS.txt`, refuses to install on a checksum mismatch, and copies `casebook` into `~/.local/bin` (or `$CASEBOOK_INSTALL_DIR`) with an atomic rename. It never uses `sudo` and never edits shell profiles; it prints the `PATH` line to add when the folder is not on `PATH`, then the next step, `casebook setup claude`. `CASEBOOK_VERSION=v1.2.3` pins a release. On Apple Silicon it installs the arm64 build even from a shell running under Rosetta. |
+| `brew install jameskrape/tap/casebook` | The formula in `jameskrape/homebrew-tap` (rendered from `packaging/homebrew/casebook.rb`, see [Homebrew tap](#homebrew-tap)) installs the same archives on macOS and Linux. `casebook setup` records Homebrew's stable `<prefix>/opt/casebook/bin/casebook` link rather than the versioned `Cellar` path, so AI client setup survives `brew upgrade`. |
+| `go install github.com/jameskrape/casebook/cmd/casebook@latest` | Builds the CLI from the module proxy with the user's Go toolchain (go.mod's `go` line; an older Go downloads that toolchain automatically). The CLI is pure Go (`modernc.org/sqlite`), so no C compiler is needed, and it reports the module version (see [Version stamping](#version-stamping)). It lands in `$(go env GOPATH)/bin`. |
 
 `scripts/test-scripts.sh` covers `install.sh` with stubbed `curl`, `wget` and `uname` commands and a fake release (success, pinned versions, every OS and CPU branch, checksum mismatch, a missing archive, `wget` only), run under `dash` with a `PATH` that holds only the tools the script may use.
 
@@ -142,20 +142,20 @@ None of the three installs the desktop app: on macOS and Windows that stays a do
 
 ## Homebrew tap
 
-`.github/workflows/homebrew.yml` runs when a release is **published** (not when the release workflow drafts it, because a draft's assets get public download URLs only when it is published), and on demand from the Actions tab with a tag. It skips drafts and prereleases. With the `HOMEBREW_TAP_TOKEN` secret it downloads the release's `SHA256SUMS.txt`, renders the formula with `scripts/render-homebrew-formula.sh`, and commits it as `Formula/casebook.rb` to `jameskbb/homebrew-tap` through the GitHub contents API (no clone, so the token never lands in a git config). Without the secret it prints a notice and succeeds.
+`.github/workflows/homebrew.yml` runs when a release is **published** (not when the release workflow drafts it, because a draft's assets get public download URLs only when it is published), and on demand from the Actions tab with a tag. It skips drafts and prereleases. With the `HOMEBREW_TAP_TOKEN` secret it downloads the release's `SHA256SUMS.txt`, renders the formula with `scripts/render-homebrew-formula.sh`, and commits it as `Formula/casebook.rb` to `jameskrape/homebrew-tap` through the GitHub contents API (no clone, so the token never lands in a git config). Without the secret it prints a notice and succeeds.
 
 | Secret | What it is |
 |--------|------------|
-| `HOMEBREW_TAP_TOKEN` | A fine-grained personal access token with Contents: Read and write on `jameskbb/homebrew-tap` only (see [Before the first public release](#before-the-first-public-release)). It is used only by the one step that writes the formula. |
+| `HOMEBREW_TAP_TOKEN` | A fine-grained personal access token with Contents: Read and write on `jameskrape/homebrew-tap` only (see [Before the first public release](#before-the-first-public-release)). It is used only by the one step that writes the formula. |
 
 To update the tap by hand (no token, or a failed run), from a checkout of this repository:
 
 ```sh
-gh release download v1.2.3 --repo jameskbb/casebook --pattern SHA256SUMS.txt --dir /tmp/casebook-sums
+gh release download v1.2.3 --repo jameskrape/casebook --pattern SHA256SUMS.txt --dir /tmp/casebook-sums
 scripts/render-homebrew-formula.sh --version v1.2.3 --sums /tmp/casebook-sums/SHA256SUMS.txt --out ../homebrew-tap/Formula/casebook.rb
 ```
 
-then commit and push `Formula/casebook.rb` in the tap. Check it with `brew audit --strict jameskbb/tap/casebook` and `brew test jameskbb/tap/casebook`. The formula's `license` line is taken from `LICENSE` (MIT or Apache-2.0 are recognized); with an unrecognized license the line is left out rather than guessed. Change the formula only in `packaging/homebrew/casebook.rb`; the tap copy is overwritten on every release.
+then commit and push `Formula/casebook.rb` in the tap. Check it with `brew audit --strict jameskrape/tap/casebook` and `brew test jameskrape/tap/casebook`. The formula's `license` line is taken from `LICENSE` (MIT or Apache-2.0 are recognized); with an unrecognized license the line is left out rather than guessed. Change the formula only in `packaging/homebrew/casebook.rb`; the tap copy is overwritten on every release.
 
 ## Signing and notarization
 
@@ -291,7 +291,7 @@ When a release was built without signing secrets:
 - **Windows:** SmartScreen may show "Windows protected your PC" when the installer or `Casebook.exe` starts. Choose More info, then Run anyway.
 - **macOS:** Gatekeeper blocks the first open of the app because it is not notarized. Open System Settings, go to Privacy and Security, and choose Open Anyway for Casebook.
 
-Without a signature, the checksum is the only way to tell that a download is the file this workflow built. Check `SHA256SUMS.txt` (above) before choosing Run anyway or Open Anyway, and get it from the official Releases page at https://github.com/jameskbb/casebook/releases.
+Without a signature, the checksum is the only way to tell that a download is the file this workflow built. Check `SHA256SUMS.txt` (above) before choosing Run anyway or Open Anyway, and get it from the official Releases page at https://github.com/jameskrape/casebook/releases.
 
 ## Building release-like packages locally
 
@@ -310,7 +310,7 @@ Set `CASEBOOK_VERSION=v1.2.3` to stamp a specific version. Local packages are fo
 - **`LICENSE is missing at the repository root`** (the `notices` job or `scripts/package-cli.sh`): commit the license file; every release archive carries it.
 - **`no license file found for ...`** (the `notices` job): a Go module or npm package that the executables bundle has no `LICENSE`, `COPYING` or `NOTICE` file in its root. Check the package's license, then add its text by hand to the notices logic in `scripts/third-party-notices.sh` (or replace the dependency); never ship without it.
 - **`codesign --verify` fails in "Package the macOS CLI archives"**: a slice cut from the universal CLI lost its signature. Check that `scripts/package-macos.sh` still signs `Contents/MacOS/bin/casebook` before this step runs.
-- **The Homebrew tap run says `HOMEBREW_TAP_TOKEN is not set`, or the commit step fails with 401 or 403**: the token is missing, expired or lacks Contents: Read and write on `jameskbb/homebrew-tap`. Renew it, then run the workflow again from the Actions tab with the tag.
+- **The Homebrew tap run says `HOMEBREW_TAP_TOKEN is not set`, or the commit step fails with 401 or 403**: the token is missing, expired or lacks Contents: Read and write on `jameskrape/homebrew-tap`. Renew it, then run the workflow again from the Actions tab with the tag.
 
 - **The "Release docs check" step fails:** `scripts/check-docs.sh --release` found a `FINALIZE` marker or a missing generated file; its `error:` lines name each one. Fix the docs on `main`, then delete and re-create the tag.
 - **`release preflight failed`:** `scripts/preflight.sh --release` found a missing part. Its `missing: <path> (<part>)` lines name it. The release cannot be built until that part is on the tagged commit.

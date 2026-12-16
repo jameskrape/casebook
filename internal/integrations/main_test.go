@@ -4,7 +4,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/jameskbb/casebook/internal/testenv"
+	"github.com/jameskrape/casebook/internal/testenv"
 )
 
 // TestMain resolves the temp directory first, so expected paths built from

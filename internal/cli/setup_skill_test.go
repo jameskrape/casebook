@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jameskbb/casebook/internal/integrations"
+	"github.com/jameskrape/casebook/internal/integrations"
 )
 
 func TestSetupClaudeSkill(t *testing.T) {

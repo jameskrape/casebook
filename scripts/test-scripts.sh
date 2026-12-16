@@ -61,7 +61,7 @@ make_fixture_repo() {
     cp -R "$TS_REPO/packaging" "$dir/packaging"
   fi
   cp "$TS_REPO/internal/version/version.go" "$dir/internal/version/version.go"
-  printf 'module github.com/jameskbb/casebook\n\ngo 1.27\n' >"$dir/go.mod"
+  printf 'module github.com/jameskrape/casebook\n\ngo 1.27\n' >"$dir/go.mod"
   while [ "$#" -gt 0 ]; do
     case "$1" in
       --with-cli)
@@ -72,7 +72,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/jameskbb/casebook/internal/version"
+	"github.com/jameskrape/casebook/internal/version"
 )
 
 func main() { fmt.Println(version.String()) }
@@ -86,7 +86,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/jameskbb/casebook/internal/version"
+	"github.com/jameskrape/casebook/internal/version"
 )
 
 func main() { fmt.Println("desktop " + version.Version) }
@@ -853,7 +853,7 @@ case_render_homebrew_formula() {
   assert_rc 0 "$fx/scripts/render-homebrew-formula.sh" --version v1.2.3 --sums "$fx/SHA256SUMS.txt" --out "$fx/casebook.rb"
   f="$(cat "$fx/casebook.rb")"
   assert_contains "$f" 'version "1.2.3"'
-  assert_contains "$f" 'url "https://github.com/jameskbb/casebook/releases/download/v1.2.3/casebook-cli-v1.2.3-darwin-arm64.tar.gz"'
+  assert_contains "$f" 'url "https://github.com/jameskrape/casebook/releases/download/v1.2.3/casebook-cli-v1.2.3-darwin-arm64.tar.gz"'
   assert_contains "$f" "sha256 \"$(printf 'a%.0s' $(seq 64))\""
   assert_contains "$f" "sha256 \"$(printf 'd%.0s' $(seq 64))\""
   assert_contains "$f" 'casebook-cli-v1.2.3-linux-amd64.tar.gz'
@@ -921,12 +921,12 @@ while [ "\$#" -gt 0 ]; do
 done
 echo "curl \$url" >>"$dir/urls.log"
 if [ -n "\$w" ]; then
-  [ "\$url" = "https://github.com/jameskbb/casebook/releases/latest" ] || exit 22
-  printf 'https://github.com/jameskbb/casebook/releases/tag/%s' "\$FAKE_TAG"
+  [ "\$url" = "https://github.com/jameskrape/casebook/releases/latest" ] || exit 22
+  printf 'https://github.com/jameskrape/casebook/releases/tag/%s' "\$FAKE_TAG"
   exit 0
 fi
 case "\$url" in
-  https://github.com/jameskbb/casebook/releases/download/v9.9.9/*) ;;
+  https://github.com/jameskrape/casebook/releases/download/v9.9.9/*) ;;
   *) exit 22 ;;
 esac
 f="$dir/release/\${url##*/}"
@@ -944,12 +944,12 @@ while [ "\$#" -gt 0 ]; do
   esac
 done
 echo "wget \$url" >>"$dir/urls.log"
-if [ "\$url" = "https://api.github.com/repos/jameskbb/casebook/releases/latest" ]; then
+if [ "\$url" = "https://api.github.com/repos/jameskrape/casebook/releases/latest" ]; then
   printf '{\n  "url": "x",\n  "tag_name": "%s",\n  "name": "Casebook"\n}\n' "\$FAKE_TAG"
   exit 0
 fi
 case "\$url" in
-  https://github.com/jameskbb/casebook/releases/download/v9.9.9/*) ;;
+  https://github.com/jameskrape/casebook/releases/download/v9.9.9/*) ;;
   *) exit 8 ;;
 esac
 f="$dir/release/\${url##*/}"
@@ -985,7 +985,7 @@ case_install_script() {
   assert_contains "$OUT" "is not on your PATH"
   assert_contains "$OUT" "export PATH=\"$d/home/.local/bin:\$PATH\""
   assert_contains "$OUT" "$d/home/.local/bin/casebook setup claude"
-  assert_contains "$(cat "$d/urls.log")" "curl https://github.com/jameskbb/casebook/releases/latest"
+  assert_contains "$(cat "$d/urls.log")" "curl https://github.com/jameskrape/casebook/releases/latest"
   assert_contains "$(cat "$d/urls.log")" "releases/download/v9.9.9/casebook-cli-v9.9.9-linux-amd64.tar.gz"
   [ -x "$d/home/.local/bin/casebook" ] || fail "casebook was not installed executable"
   for f in "$d/home/.local/bin"/.casebook.new*; do
@@ -1041,7 +1041,7 @@ case_install_script() {
   rm -f "$d/urls.log"
   run_install "$d" 0 CASEBOOK_INSTALL_DIR="$d/w"
   assert_contains "$OUT" "installed $d/w/casebook"
-  assert_contains "$(cat "$d/urls.log")" "wget https://api.github.com/repos/jameskbb/casebook/releases/latest"
+  assert_contains "$(cat "$d/urls.log")" "wget https://api.github.com/repos/jameskrape/casebook/releases/latest"
 
   # Neither tool.
   rm "$d/stub/wget"

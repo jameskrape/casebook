@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/jameskbb/casebook/internal/domain"
+	"github.com/jameskrape/casebook/internal/domain"
 )
 
 // AllocateInvestigationNum returns the next global investigation ref number.

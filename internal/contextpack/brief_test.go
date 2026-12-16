@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jameskbb/casebook/internal/domain"
+	"github.com/jameskrape/casebook/internal/domain"
 )
 
 func TestBriefStableOrderAndUntrustedText(t *testing.T) {

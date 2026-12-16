@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/jameskbb/casebook/internal/update"
+	"github.com/jameskrape/casebook/internal/update"
 )
 
 // runUpdateCLI runs casebook with CheckUpdate replaced by check and
@@ -45,7 +45,7 @@ func fixedResult(state update.State, asset *update.Asset) update.Result {
 		Current:     "v0.4.0",
 		Latest:      "v0.5.0",
 		State:       state,
-		ReleaseURL:  "https://github.com/jameskbb/casebook/releases/tag/v0.5.0",
+		ReleaseURL:  "https://github.com/jameskrape/casebook/releases/tag/v0.5.0",
 		PublishedAt: time.Date(2026, 10, 1, 12, 0, 0, 0, time.UTC),
 		Asset:       asset,
 		CheckedAt:   time.Date(2026, 10, 14, 9, 30, 0, 0, time.UTC),
@@ -54,7 +54,7 @@ func fixedResult(state update.State, asset *update.Asset) update.Result {
 
 var testAsset = &update.Asset{
 	Name:      "casebook-cli-v0.5.0-linux-amd64.tar.gz",
-	URL:       "https://github.com/jameskbb/casebook/releases/download/v0.5.0/casebook-cli-v0.5.0-linux-amd64.tar.gz",
+	URL:       "https://github.com/jameskrape/casebook/releases/download/v0.5.0/casebook-cli-v0.5.0-linux-amd64.tar.gz",
 	SizeBytes: 12345,
 }
 
@@ -73,16 +73,16 @@ func TestUpdateHumanOutput(t *testing.T) {
 			name: "update available",
 			res:  fixedResult(update.StateUpdateAvailable, testAsset),
 			want: "A newer Casebook is available: v0.5.0 (you have v0.4.0).\n" +
-				"Release page: https://github.com/jameskbb/casebook/releases/tag/v0.5.0\n" +
+				"Release page: https://github.com/jameskrape/casebook/releases/tag/v0.5.0\n" +
 				"Download:     " + testAsset.URL + "\n" +
-				"Updating Casebook: https://github.com/jameskbb/casebook/blob/main/docs/updating.md\n",
+				"Updating Casebook: https://github.com/jameskrape/casebook/blob/main/docs/updating.md\n",
 		},
 		{
 			name: "update available without asset",
 			res:  fixedResult(update.StateUpdateAvailable, nil),
 			want: "A newer Casebook is available: v0.5.0 (you have v0.4.0).\n" +
-				"Release page: https://github.com/jameskbb/casebook/releases/tag/v0.5.0\n" +
-				"Updating Casebook: https://github.com/jameskbb/casebook/blob/main/docs/updating.md\n",
+				"Release page: https://github.com/jameskrape/casebook/releases/tag/v0.5.0\n" +
+				"Updating Casebook: https://github.com/jameskrape/casebook/blob/main/docs/updating.md\n",
 		},
 		{
 			name: "ahead",
@@ -91,9 +91,9 @@ func TestUpdateHumanOutput(t *testing.T) {
 		},
 		{
 			name: "unknown",
-			res:  update.Result{Current: "dev", Latest: "v0.5.0", State: update.StateUnknown, ReleaseURL: "https://github.com/jameskbb/casebook/releases/tag/v0.5.0"},
+			res:  update.Result{Current: "dev", Latest: "v0.5.0", State: update.StateUnknown, ReleaseURL: "https://github.com/jameskrape/casebook/releases/tag/v0.5.0"},
 			want: "This build (dev) is not a release version. The latest release is v0.5.0.\n" +
-				"Release page: https://github.com/jameskbb/casebook/releases/tag/v0.5.0\n",
+				"Release page: https://github.com/jameskrape/casebook/releases/tag/v0.5.0\n",
 		},
 	}
 	for _, tc := range tests {
@@ -139,7 +139,7 @@ func TestUpdateJSON(t *testing.T) {
 		"current":      "v0.4.0",
 		"latest":       "v0.5.0",
 		"state":        "update_available",
-		"release_url":  "https://github.com/jameskbb/casebook/releases/tag/v0.5.0",
+		"release_url":  "https://github.com/jameskrape/casebook/releases/tag/v0.5.0",
 		"published_at": "2026-10-01T12:00:00Z",
 		"checked_at":   "2026-10-14T09:30:00Z",
 		"asset": map[string]any{

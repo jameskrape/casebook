@@ -1,6 +1,6 @@
 package store
 
-import "github.com/jameskbb/casebook/internal/domain"
+import "github.com/jameskrape/casebook/internal/domain"
 
 // Claim converts a LinkClaim row to the Claim DTO.
 func (r StatementRow) Claim() domain.Claim {

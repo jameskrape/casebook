@@ -11,7 +11,7 @@ Please report vulnerabilities privately through GitHub's private vulnerability r
 1. Open the repository's Security tab.
 2. Choose Report a vulnerability.
 
-Or go straight to https://github.com/jameskbb/casebook/security/advisories/new.
+Or go straight to https://github.com/jameskrape/casebook/security/advisories/new.
 
 Please do not open public issues, pull requests or discussions for vulnerabilities. A public report exposes every user before a fix exists.
 

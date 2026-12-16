@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 
-	"github.com/jameskbb/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/app"
 )
 
 // uiError is the error shape that crosses to JavaScript. Wails rejects

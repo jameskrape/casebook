@@ -9,7 +9,7 @@ import (
 
 	"github.com/wailsapp/wails/v2/pkg/runtime"
 
-	"github.com/jameskbb/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/app"
 )
 
 // Recovery from the startup error screen. When the database failed

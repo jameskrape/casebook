@@ -1,7 +1,7 @@
 package cli
 
 import (
-	"github.com/jameskbb/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/app"
 	"testing"
 )
 

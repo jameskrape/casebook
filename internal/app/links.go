@@ -6,8 +6,8 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/jameskbb/casebook/internal/domain"
-	"github.com/jameskbb/casebook/internal/store"
+	"github.com/jameskrape/casebook/internal/domain"
+	"github.com/jameskrape/casebook/internal/store"
 )
 
 // Evidence links live in claim_evidence and hypothesis_evidence. The

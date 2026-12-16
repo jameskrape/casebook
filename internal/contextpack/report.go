@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/jameskbb/casebook/internal/domain"
+	"github.com/jameskrape/casebook/internal/domain"
 )
 
 // ReportOptions tunes RenderReport. TimelineLimit > 0 keeps only the newest

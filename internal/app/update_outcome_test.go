@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/jameskbb/casebook/internal/app"
-	"github.com/jameskbb/casebook/internal/app/apptest"
+	"github.com/jameskrape/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/app/apptest"
 )
 
 // TestUpdateOutcomeReportsReset pins the result side of the verification reset:

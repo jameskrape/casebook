@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/jameskbb/casebook/internal/domain"
+	"github.com/jameskrape/casebook/internal/domain"
 )
 
 // RenderMarkdown renders the pack in its fixed Markdown layout: LF line endings, one blank line between sections and a

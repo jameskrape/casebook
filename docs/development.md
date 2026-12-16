@@ -102,7 +102,7 @@ Both executables report one version, set at build time through the `internal/ver
 | `scripts/version.sh commit` | `CASEBOOK_COMMIT` when set, else `git rev-parse --short HEAD`, else an empty line |
 | `scripts/version.sh numeric` | `MAJOR.MINOR.PATCH` from the start of the version (a leading `v` is dropped), else `0.0.0`; used for Windows file properties, the installer and the macOS bundle version |
 | `scripts/version.sh marker` | `casebook-version=<version>`, the stamp marker release checks search for |
-| `scripts/version.sh ldflags` | the `-X` flags that stamp `github.com/jameskbb/casebook/internal/version` (`Version`, `Commit` and `Marker`) |
+| `scripts/version.sh ldflags` | the `-X` flags that stamp `github.com/jameskrape/casebook/internal/version` (`Version`, `Commit` and `Marker`) |
 
 Overrides are validated because they flow into linker flags and shell commands. `CASEBOOK_VERSION` must match `^[0-9A-Za-z][0-9A-Za-z._+-]*$` and be at most 128 bytes; `CASEBOOK_COMMIT` must be 4 to 40 lower-case hex digits. Anything else exits with code 2. The git fallbacks apply only when the repository root is itself the top of a git work tree.
 

@@ -9,7 +9,7 @@
 // from the snapshot.
 package contextpack
 
-import "github.com/jameskbb/casebook/internal/domain"
+import "github.com/jameskrape/casebook/internal/domain"
 
 // Format and Version identify the JSON rendering.
 const (

@@ -118,7 +118,7 @@ Casebook removes its Evernote-specific integration and makes its summaries the p
 
 ### Added
 
-- A small "Made with ❤️ by jameskbb" credit beneath the version in the desktop app's Data menu.
+- A small "Made with ❤️ by jameskrape" credit beneath the version in the desktop app's Data menu.
 
 ### Changed
 
@@ -233,6 +233,6 @@ The first published release.
 - `casebook backup` and `casebook restore`, and a pre-upgrade backup before every schema migration.
 - `casebook doctor` diagnostics and `casebook status`.
 - Desktop app for Windows (portable zip and installer) and macOS (universal DMG), with light and dark themes.
-- CLI-only release archives for Linux, macOS and Windows; install with `scripts/install.sh`, Homebrew (`brew install jameskbb/tap/casebook`) or `go install`. Release assets include `THIRD_PARTY_NOTICES`.
+- CLI-only release archives for Linux, macOS and Windows; install with `scripts/install.sh`, Homebrew (`brew install jameskrape/tap/casebook`) or `go install`. Release assets include `THIRD_PARTY_NOTICES`.
 - An agent eval harness (`scripts/agent-eval`) that scores how Claude Code and Codex use Casebook in headless sessions.
 - MIT license.

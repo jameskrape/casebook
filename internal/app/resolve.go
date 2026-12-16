@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/jameskbb/casebook/internal/domain"
-	"github.com/jameskbb/casebook/internal/store"
+	"github.com/jameskrape/casebook/internal/domain"
+	"github.com/jameskrape/casebook/internal/store"
 )
 
 // resolveInvestigation resolves invRef inside a transaction. An empty (or

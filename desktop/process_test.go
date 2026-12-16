@@ -13,9 +13,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/jameskbb/casebook/internal/app"
-	"github.com/jameskbb/casebook/internal/app/apptest"
-	"github.com/jameskbb/casebook/internal/testenv"
+	"github.com/jameskrape/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/app/apptest"
+	"github.com/jameskrape/casebook/internal/testenv"
 )
 
 // envHelperDB names the database the helper process writes to.

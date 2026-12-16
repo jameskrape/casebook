@@ -2,7 +2,7 @@ package cli
 
 import (
 	"fmt"
-	"github.com/jameskbb/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/app"
 	"github.com/spf13/cobra"
 )
 

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jameskbb/casebook/internal/domain"
+	"github.com/jameskrape/casebook/internal/domain"
 )
 
 var dropOrder = []string{"recent_changes", "statement_rationales", "evidence_index", "deferred_questions", "rationale", "disputed_claims", "disproven_hypotheses"}

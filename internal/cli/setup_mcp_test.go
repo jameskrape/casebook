@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jameskbb/casebook/internal/integrations"
+	"github.com/jameskrape/casebook/internal/integrations"
 )
 
 // TestSetupMCP: stdout is only the snippet (so it can be redirected into a

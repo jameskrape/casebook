@@ -13,7 +13,7 @@ import (
 	"testing"
 )
 
-const modulePath = "github.com/jameskbb/casebook"
+const modulePath = "github.com/jameskrape/casebook"
 
 // Internal packages with import rules.
 const (

@@ -13,7 +13,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/jameskbb/casebook/internal/mcpserver"
+	"github.com/jameskrape/casebook/internal/mcpserver"
 )
 
 func main() {

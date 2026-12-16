@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/jameskbb/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/app"
 )
 
 // TestWalkingSkeleton proves the thinnest real path end to end: app.Open on a

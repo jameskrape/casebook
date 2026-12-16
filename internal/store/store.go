@@ -17,7 +17,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/jameskbb/casebook/internal/paths"
+	"github.com/jameskrape/casebook/internal/paths"
 
 	_ "modernc.org/sqlite" // registers the "sqlite" database/sql driver
 )

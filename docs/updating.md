@@ -21,27 +21,27 @@ Casebook can ask GitHub whether a newer release exists. It does this only when y
 
   ```text
   A newer Casebook is available: v1.3.0 (you have v1.2.3).
-  Release page: https://github.com/jameskbb/casebook/releases/tag/v1.3.0
-  Download:     https://github.com/jameskbb/casebook/releases/download/v1.3.0/casebook-cli-v1.3.0-linux-amd64.tar.gz
-  Updating Casebook: https://github.com/jameskbb/casebook/blob/main/docs/updating.md
+  Release page: https://github.com/jameskrape/casebook/releases/tag/v1.3.0
+  Download:     https://github.com/jameskrape/casebook/releases/download/v1.3.0/casebook-cli-v1.3.0-linux-amd64.tar.gz
+  Updating Casebook: https://github.com/jameskrape/casebook/blob/main/docs/updating.md
   ```
 
   The `Download:` line names the command line tool for your system and is left out when the release has none. Otherwise it prints `Casebook v1.2.3 is the latest release.`, or says that your copy is newer than the latest release (a prerelease or a build from source) or is not a release version at all. `casebook update --json` prints the same result as JSON: `current`, `latest`, `state` (`update_available`, `up_to_date`, `ahead` or `unknown`), `release_url`, `published_at`, `asset` (the download's `name`, `url` and `size_bytes`, when there is one) and `checked_at`.
 
-If the check fails, Casebook says why in one sentence and changes nothing; `casebook update` exits 1. `could not reach GitHub` means there is no network connection or GitHub did not answer in time. `GitHub lists no release for jameskbb/casebook` means GitHub answered but showed no published release: the repository may be private or have no release yet. You can still look at the [Releases page](https://github.com/jameskbb/casebook/releases) yourself.
+If the check fails, Casebook says why in one sentence and changes nothing; `casebook update` exits 1. `could not reach GitHub` means there is no network connection or GitHub did not answer in time. `GitHub lists no release for jameskrape/casebook` means GitHub answered but showed no published release: the repository may be private or have no release yet. You can still look at the [Releases page](https://github.com/jameskrape/casebook/releases) yourself.
 
 The check only tells you a release exists. Downloading it, checking it and replacing your copy are the steps in [Getting a release](#getting-a-release) and the sections after it.
 
 ## Getting a release
 
-Releases are published on the [Releases page](https://github.com/jameskbb/casebook/releases) of `jameskbb/casebook`. No account is needed:
+Releases are published on the [Releases page](https://github.com/jameskrape/casebook/releases) of `jameskrape/casebook`. No account is needed:
 
 - **In a browser:** open the Releases page and download the file for your system from the release's Assets list, together with `SHA256SUMS.txt`.
 - **With the GitHub CLI:**
 
   ```sh
-  gh release download v1.2.3 --repo jameskbb/casebook --pattern '*windows-amd64-portable.zip'
-  gh release download v1.2.3 --repo jameskbb/casebook --pattern SHA256SUMS.txt
+  gh release download v1.2.3 --repo jameskrape/casebook --pattern '*windows-amd64-portable.zip'
+  gh release download v1.2.3 --repo jameskrape/casebook --pattern SHA256SUMS.txt
   ```
 
   Use `--pattern '*windows-arm64-portable.zip'` for Windows on Arm, `--pattern '*macos-universal.dmg'` for a Mac, or `--pattern '*windows-amd64-installer.exe'` for the Windows installer.
@@ -70,20 +70,20 @@ Install it one of three ways. None needs administrator rights.
 - **Install script (Linux and macOS):**
 
   ```sh
-  curl -fsSL https://raw.githubusercontent.com/jameskbb/casebook/main/scripts/install.sh | sh
+  curl -fsSL https://raw.githubusercontent.com/jameskrape/casebook/main/scripts/install.sh | sh
   ```
 
   It downloads the latest release's `casebook-cli-<version>-<os>-<arch>.tar.gz`, checks it against `SHA256SUMS.txt` (and installs nothing on a mismatch), and puts `casebook` in `~/.local/bin`. It never uses `sudo` and never edits your shell profile; if `~/.local/bin` is not on your `PATH`, it prints the line to add. To choose the folder or the version, set the variables for `sh`, not `curl`: `curl -fsSL <url> | CASEBOOK_INSTALL_DIR=~/bin CASEBOOK_VERSION=v1.2.3 sh`. To read the script first, download it, read it, then run `sh install.sh`.
 - **Homebrew (macOS and Linux):**
 
   ```sh
-  brew install jameskbb/tap/casebook
+  brew install jameskrape/tap/casebook
   ```
 
 - **Go (any platform with Go installed):**
 
   ```sh
-  go install github.com/jameskbb/casebook/cmd/casebook@latest
+  go install github.com/jameskrape/casebook/cmd/casebook@latest
   ```
 
   This builds from source into `$(go env GOPATH)/bin` (usually `~/go/bin`). No C compiler is needed.
@@ -105,7 +105,7 @@ Quitting AI clients first is not required on Linux and macOS: the new file repla
 |---|---|
 | The install script | Run the same command again. It replaces `~/.local/bin/casebook` (or your `CASEBOOK_INSTALL_DIR`) in place. |
 | Homebrew | `brew upgrade casebook` |
-| Go | `go install github.com/jameskbb/casebook/cmd/casebook@latest` again |
+| Go | `go install github.com/jameskrape/casebook/cmd/casebook@latest` again |
 | The Windows zip | Replace `casebook.exe` with the one from the new zip. |
 
 Each of these keeps the path that AI clients run, so client setup keeps working. (With Homebrew, `casebook setup` records Homebrew's stable `opt/casebook/bin/casebook` link, which `brew upgrade` repoints to the new version.) Run `casebook doctor` afterwards.

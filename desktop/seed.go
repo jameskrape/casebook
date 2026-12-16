@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/jameskbb/casebook/internal/app"
-	"github.com/jameskbb/casebook/internal/demo"
+	"github.com/jameskrape/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/demo"
 )
 
 // errSeedNotEmpty is returned by seedDemo when the database already holds

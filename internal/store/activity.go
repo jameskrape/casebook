@@ -6,7 +6,7 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/jameskbb/casebook/internal/domain"
+	"github.com/jameskrape/casebook/internal/domain"
 )
 
 // NewActivity is the data needed to insert an activity row. InvestigationID 0

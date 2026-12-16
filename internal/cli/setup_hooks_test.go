@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jameskbb/casebook/internal/integrations"
+	"github.com/jameskrape/casebook/internal/integrations"
 )
 
 // hookSettingsEvents returns the hook events in settings.json, each with

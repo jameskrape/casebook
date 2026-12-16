@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jameskbb/casebook/internal/app/apptest"
+	"github.com/jameskrape/casebook/internal/app/apptest"
 )
 
 // cliResult is what one in-process casebook run produced.

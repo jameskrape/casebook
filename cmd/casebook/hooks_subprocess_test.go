@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/jameskbb/casebook/internal/app/apptest"
+	"github.com/jameskrape/casebook/internal/app/apptest"
 )
 
 // hookSettings mirrors the hooks object of settings.json.

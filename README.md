@@ -6,10 +6,10 @@
 </picture>
 
 <p align="center">
-  <a href="https://github.com/jameskbb/casebook/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/jameskbb/casebook/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI"></a>
-  <a href="https://github.com/jameskbb/casebook/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/jameskbb/casebook?sort=semver&style=for-the-badge&logo=github&logoColor=white&label=Release&color=2e6b4e"></a>
+  <a href="https://github.com/jameskrape/casebook/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/jameskrape/casebook/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI"></a>
+  <a href="https://github.com/jameskrape/casebook/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/jameskrape/casebook?sort=semver&style=for-the-badge&logo=github&logoColor=white&label=Release&color=2e6b4e"></a>
   <a href="docs/install.md"><img alt="Platforms" src="https://img.shields.io/badge/Platforms-Windows%20%7C%20macOS%20%7C%20Linux%20CLI-23476b?style=for-the-badge"></a>
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/jameskbb/casebook?style=for-the-badge&label=License&color=blue"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/jameskrape/casebook?style=for-the-badge&label=License&color=blue"></a>
 </p>
 
 You ask AI why a number went up. It comes back with a long list of possible causes and some big statements, all written as if it were sure. You cannot tell which ones are true.
@@ -77,7 +77,7 @@ What your AI saves appears in the app within a few seconds.
 
 ## Install
 
-1. Download the app for Windows or Mac from the [Releases page](https://github.com/jameskbb/casebook/releases). [Installing Casebook](docs/install.md#desktop-app) says which file to take.
+1. Download the app for Windows or Mac from the [Releases page](https://github.com/jameskrape/casebook/releases). [Installing Casebook](docs/install.md#desktop-app) says which file to take.
 2. Open it. Windows and Mac show a warning the first time you open it. The install guide shows how to get past it.
 3. Choose **Connect your AI** on the first screen.
 

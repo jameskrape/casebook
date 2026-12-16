@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/jameskbb/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/app"
 )
 
 // Fixture holds the refs SeedCloudSpend created, taken from the DTOs the

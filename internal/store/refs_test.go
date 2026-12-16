@@ -6,7 +6,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/jameskbb/casebook/internal/domain"
+	"github.com/jameskrape/casebook/internal/domain"
 )
 
 // TestAllocationRefusesPastMaxRefNum proves allocation never returns a ref

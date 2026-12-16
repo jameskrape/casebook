@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jameskbb/casebook/internal/domain"
+	"github.com/jameskrape/casebook/internal/domain"
 )
 
 // fidelitySnapshot deliberately separates a finding's verification from the

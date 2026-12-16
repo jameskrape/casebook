@@ -12,8 +12,8 @@ import (
 	"slices"
 	"sort"
 
-	"github.com/jameskbb/casebook/internal/domain"
-	"github.com/jameskbb/casebook/internal/store"
+	"github.com/jameskrape/casebook/internal/domain"
+	"github.com/jameskrape/casebook/internal/store"
 )
 
 // Conclusion attention is a direct comparison of selected claims and their

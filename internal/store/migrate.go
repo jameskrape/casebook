@@ -11,7 +11,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/jameskbb/casebook/internal/domain"
+	"github.com/jameskrape/casebook/internal/domain"
 )
 
 // Migrations holds the embedded forward-only migration files

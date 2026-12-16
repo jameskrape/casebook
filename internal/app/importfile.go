@@ -3,7 +3,7 @@ package app
 import (
 	"os"
 
-	"github.com/jameskbb/casebook/internal/domain"
+	"github.com/jameskrape/casebook/internal/domain"
 )
 
 // OpenImportFile opens path for an import. Anything but a regular file is a

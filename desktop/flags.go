@@ -6,7 +6,7 @@ import (
 	"io"
 	"strings"
 
-	"github.com/jameskbb/casebook/internal/demo"
+	"github.com/jameskrape/casebook/internal/demo"
 )
 
 // flags holds the command line options of the desktop app.

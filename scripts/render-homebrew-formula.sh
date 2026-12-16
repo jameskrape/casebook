@@ -106,7 +106,7 @@ fi
 # the tap copy gets its own.
 rendered="$(sed -n '/^class Casebook < Formula$/,$p' <<<"$rendered")"
 rendered="$(printf '%s\n%s\n' \
-  "# Generated from packaging/homebrew/casebook.rb in jameskbb/casebook for $tag; do not edit by hand." \
+  "# Generated from packaging/homebrew/casebook.rb in jameskrape/casebook for $tag; do not edit by hand." \
   "$rendered")"
 if grep -q '@[A-Z0-9_]*@' <<<"$rendered"; then
   cb_die "the rendered formula still holds a placeholder: $(grep -o '@[A-Z0-9_]*@' <<<"$rendered" | head -n 1)"

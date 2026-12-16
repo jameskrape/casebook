@@ -15,7 +15,7 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/jameskbb/casebook/internal/testenv"
+	"github.com/jameskrape/casebook/internal/testenv"
 )
 
 // testVersion is stamped into the test binary through -ldflags.
@@ -54,7 +54,7 @@ func runTests(m *testing.M) int {
 	}
 	bin := filepath.Join(dir, name)
 	build := exec.Command(goTool, "build",
-		"-ldflags", "-X github.com/jameskbb/casebook/internal/version.Version="+testVersion,
+		"-ldflags", "-X github.com/jameskrape/casebook/internal/version.Version="+testVersion,
 		"-o", bin, ".")
 	build.Env = append(os.Environ(), "CGO_ENABLED=0")
 	if out, err := build.CombinedOutput(); err != nil {

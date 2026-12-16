@@ -5,7 +5,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/jameskbb/casebook/internal/version"
+	"github.com/jameskrape/casebook/internal/version"
 )
 
 // Version is the build version stamped into internal/version, shared with the

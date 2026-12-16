@@ -3,7 +3,7 @@ package update_test
 import (
 	"testing"
 
-	"github.com/jameskbb/casebook/internal/update"
+	"github.com/jameskrape/casebook/internal/update"
 )
 
 func TestCompareVersions(t *testing.T) {

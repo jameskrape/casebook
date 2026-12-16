@@ -14,8 +14,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/jameskbb/casebook/internal/paths"
-	"github.com/jameskbb/casebook/internal/store"
+	"github.com/jameskrape/casebook/internal/paths"
+	"github.com/jameskrape/casebook/internal/store"
 )
 
 // App is an open Casebook engine bound to one database file. It is safe for

@@ -1,6 +1,6 @@
 package main
 
-import "github.com/jameskbb/casebook/internal/app"
+import "github.com/jameskrape/casebook/internal/app"
 
 func (d *Desktop) GetReviewFindings(invRef string) ([]app.ReviewFinding, error) {
 	if err := d.ready(); err != nil {

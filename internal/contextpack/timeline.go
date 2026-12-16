@@ -3,7 +3,7 @@ package contextpack
 import (
 	"strings"
 
-	"github.com/jameskbb/casebook/internal/domain"
+	"github.com/jameskrape/casebook/internal/domain"
 )
 
 // timelineVerbs holds the plain phrase for each activity action, the same

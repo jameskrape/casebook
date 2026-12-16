@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/jameskbb/casebook/internal/app"
-	"github.com/jameskbb/casebook/internal/update"
-	"github.com/jameskbb/casebook/internal/version"
+	"github.com/jameskrape/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/update"
+	"github.com/jameskrape/casebook/internal/version"
 )
 
 // fakeCheck is an update.Check stand-in that records the options it got and
@@ -32,11 +32,11 @@ func releaseResult(state update.State) update.Result {
 		Current:     "v0.4.0",
 		Latest:      "v9.9.9",
 		State:       state,
-		ReleaseURL:  "https://github.com/jameskbb/casebook/releases/tag/v9.9.9",
+		ReleaseURL:  "https://github.com/jameskrape/casebook/releases/tag/v9.9.9",
 		PublishedAt: time.Date(2026, 10, 1, 12, 0, 0, 0, time.UTC),
 		Asset: &update.Asset{
 			Name:      "Casebook-v9.9.9-windows-amd64-portable.zip",
-			URL:       "https://github.com/jameskbb/casebook/releases/download/v9.9.9/Casebook-v9.9.9-windows-amd64-portable.zip",
+			URL:       "https://github.com/jameskrape/casebook/releases/download/v9.9.9/Casebook-v9.9.9-windows-amd64-portable.zip",
 			SizeBytes: 12345,
 		},
 		CheckedAt: time.Date(2026, 10, 2, 14, 30, 0, 0, time.UTC),
@@ -83,7 +83,7 @@ func TestCheckForUpdatesError(t *testing.T) {
 	if _, err := d.CheckForUpdates(); err != nil {
 		t.Fatal(err)
 	}
-	msg := "GitHub lists no release for jameskbb/casebook: the repository may be private, or no release is published yet"
+	msg := "GitHub lists no release for jameskrape/casebook: the repository may be private, or no release is published yet"
 	f.res, f.err = update.Result{}, fmt.Errorf("%w: the repository may be private, or no release is published yet", update.ErrNoRelease)
 	_, err := d.CheckForUpdates()
 	ue := decodeUIError(t, err)
@@ -128,13 +128,13 @@ func TestOpenReleasePage(t *testing.T) {
 	fake.urlErr = nil
 
 	for _, bad := range []string{
-		"https://example.com/jameskbb/casebook/releases",
-		"https://github.com/jameskbb/casebook/../../evil/releases",
-		"https://github.com/jameskbb/casebook/..",
-		"https://user@github.com/jameskbb/casebook/releases",
-		"https://github.com:443@evil.example/jameskbb/casebook/releases",
-		"https://github.com/jameskbb/casebook-evil/releases",
-		"http://github.com/jameskbb/casebook/releases",
+		"https://example.com/jameskrape/casebook/releases",
+		"https://github.com/jameskrape/casebook/../../evil/releases",
+		"https://github.com/jameskrape/casebook/..",
+		"https://user@github.com/jameskrape/casebook/releases",
+		"https://github.com:443@evil.example/jameskrape/casebook/releases",
+		"https://github.com/jameskrape/casebook-evil/releases",
+		"http://github.com/jameskrape/casebook/releases",
 		"file:///C:/Windows/System32/calc.exe",
 	} {
 		f.res.ReleaseURL = bad

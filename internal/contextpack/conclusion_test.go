@@ -1,7 +1,7 @@
 package contextpack
 
 import (
-	"github.com/jameskbb/casebook/internal/domain"
+	"github.com/jameskrape/casebook/internal/domain"
 	"strings"
 	"testing"
 )

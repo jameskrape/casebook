@@ -3,7 +3,7 @@ package app
 import (
 	"fmt"
 
-	"github.com/jameskbb/casebook/internal/domain"
+	"github.com/jameskrape/casebook/internal/domain"
 )
 
 // checkVerifier refuses verification human_verified from any actor that is

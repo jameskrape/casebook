@@ -13,9 +13,9 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/jameskbb/casebook/internal/app"
-	"github.com/jameskbb/casebook/internal/integrations"
-	"github.com/jameskbb/casebook/internal/paths"
+	"github.com/jameskrape/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/integrations"
+	"github.com/jameskrape/casebook/internal/paths"
 )
 
 // hookReadTimeout bounds the wait for the hook payload on stdin (tests lower

@@ -7,7 +7,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/jameskbb/casebook/internal/doctor"
+	"github.com/jameskrape/casebook/internal/doctor"
 )
 
 // doctorLookPath finds client CLIs on PATH (tests replace it). Doctor never

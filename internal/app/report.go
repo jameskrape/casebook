@@ -9,8 +9,8 @@ import (
 	"encoding/json"
 	"slices"
 
-	"github.com/jameskbb/casebook/internal/contextpack"
-	"github.com/jameskbb/casebook/internal/domain"
+	"github.com/jameskrape/casebook/internal/contextpack"
+	"github.com/jameskrape/casebook/internal/domain"
 )
 
 // reportActivityRows is how many of the newest activity rows a report

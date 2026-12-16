@@ -5,8 +5,8 @@ import (
 	"path"
 	"strings"
 
-	"github.com/jameskbb/casebook/internal/update"
-	"github.com/jameskbb/casebook/internal/version"
+	"github.com/jameskrape/casebook/internal/update"
+	"github.com/jameskrape/casebook/internal/version"
 )
 
 // Check for updates. The person starts every check from the Data

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jameskbb/casebook/internal/demo"
+	"github.com/jameskrape/casebook/internal/demo"
 )
 
 // TestReadmeExample: the demo story builds through internal/app and the

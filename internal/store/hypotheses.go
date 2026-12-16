@@ -1,6 +1,6 @@
 package store
 
-import "github.com/jameskbb/casebook/internal/domain"
+import "github.com/jameskrape/casebook/internal/domain"
 
 // Hypothesis converts a LinkHypothesis row to the Hypothesis DTO.
 func (r StatementRow) Hypothesis() domain.Hypothesis {

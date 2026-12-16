@@ -10,10 +10,10 @@ Pick one:
 
 ```sh
 # macOS or Linux, install script
-curl -fsSL https://raw.githubusercontent.com/jameskbb/casebook/main/scripts/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/jameskrape/casebook/main/scripts/install.sh | sh
 
 # Any platform with Go 1.27 or later
-go install github.com/jameskbb/casebook/cmd/casebook@latest
+go install github.com/jameskrape/casebook/cmd/casebook@latest
 ```
 
 The install script downloads a release binary; `go install` builds the latest tagged source. To build a local checkout instead, see [Development](development.md#the-cli-for-any-os).
@@ -49,7 +49,7 @@ To connect an AI tool from a terminal, `casebook setup claude --hooks --skill` s
 
 ## Desktop app
 
-Download the file for your system from the [Releases page](https://github.com/jameskbb/casebook/releases), together with `SHA256SUMS.txt`, and [check the download](#check-your-download) before you run it. Each release lists its files under [Which file do I need?](#which-file-do-i-need) at the top of its notes.
+Download the file for your system from the [Releases page](https://github.com/jameskrape/casebook/releases), together with `SHA256SUMS.txt`, and [check the download](#check-your-download) before you run it. Each release lists its files under [Which file do I need?](#which-file-do-i-need) at the top of its notes.
 
 There is no Linux desktop package yet; use the command line tool.
 

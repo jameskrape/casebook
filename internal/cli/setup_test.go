@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jameskbb/casebook/internal/app/apptest"
-	"github.com/jameskbb/casebook/internal/integrations"
+	"github.com/jameskrape/casebook/internal/app/apptest"
+	"github.com/jameskrape/casebook/internal/integrations"
 )
 
 // clientDirs are the isolated AI client config locations of one test.

@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"runtime"
 
-	"github.com/jameskbb/casebook/internal/version"
+	"github.com/jameskrape/casebook/internal/version"
 )
 
 // maxBundleScan bounds how much of the desktop executable bundleVersionCheck
