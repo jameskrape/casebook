@@ -6,9 +6,9 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/jameskbb/casebook/internal/app"
-	"github.com/jameskbb/casebook/internal/integrations"
-	"github.com/jameskbb/casebook/internal/mcpserver"
+	"github.com/jameskrape/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/integrations"
+	"github.com/jameskrape/casebook/internal/mcpserver"
 )
 
 const mcpLong = `Serve the Casebook MCP server over stdio for AI clients such as Claude Code and Codex.

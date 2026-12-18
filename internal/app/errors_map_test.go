@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jameskbb/casebook/internal/domain"
+	"github.com/jameskrape/casebook/internal/domain"
 )
 
 // TestErrorMappingConstraint checks the mapping function directly with a real

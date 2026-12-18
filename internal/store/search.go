@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/jameskbb/casebook/internal/domain"
+	"github.com/jameskrape/casebook/internal/domain"
 )
 
 // SearchQuery is a full-text search. Match is an FTS5 MATCH expression the

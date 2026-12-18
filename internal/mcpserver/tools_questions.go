@@ -7,7 +7,7 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/jameskbb/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/app"
 )
 
 // questionModeFields choose how casebook_resolve_question (and the

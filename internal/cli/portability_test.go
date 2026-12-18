@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jameskbb/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/app"
 )
 
 // TestExport also checks the export is stable: the CLI's App runs

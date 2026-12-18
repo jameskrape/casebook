@@ -28,8 +28,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/jameskbb/casebook/internal/app"
-	"github.com/jameskbb/casebook/internal/demo"
+	"github.com/jameskrape/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/demo"
 )
 
 // dbFileName is the database file inside a data dir (same name the desktop

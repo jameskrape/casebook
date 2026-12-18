@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"path/filepath"
 
-	"github.com/jameskbb/casebook/internal/domain"
-	"github.com/jameskbb/casebook/internal/store"
+	"github.com/jameskrape/casebook/internal/domain"
+	"github.com/jameskrape/casebook/internal/store"
 )
 
 // maxIntegrityProblems caps how many problems CheckIntegrity reports.

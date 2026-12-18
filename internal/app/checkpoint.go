@@ -8,8 +8,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/jameskbb/casebook/internal/domain"
-	"github.com/jameskbb/casebook/internal/store"
+	"github.com/jameskrape/casebook/internal/domain"
+	"github.com/jameskrape/casebook/internal/store"
 )
 
 // Checkpoint limits.

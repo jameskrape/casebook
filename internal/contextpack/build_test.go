@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jameskbb/casebook/internal/domain"
+	"github.com/jameskrape/casebook/internal/domain"
 )
 
 // emDash is U+2014, built from its code point so the source stays ASCII.

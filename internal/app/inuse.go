@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/jameskbb/casebook/internal/store"
+	"github.com/jameskrape/casebook/internal/store"
 )
 
 // CheckNotInUse reports whether another connection holds the database file

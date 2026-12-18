@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jameskbb/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/app"
 )
 
 func TestReportCommand(t *testing.T) {

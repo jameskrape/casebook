@@ -9,8 +9,8 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/jameskbb/casebook/internal/paths"
-	"github.com/jameskbb/casebook/internal/store"
+	"github.com/jameskrape/casebook/internal/paths"
+	"github.com/jameskrape/casebook/internal/store"
 )
 
 // PreUpgradePrefix starts the name of every automatic pre-upgrade backup:

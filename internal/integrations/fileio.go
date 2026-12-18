@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/jameskbb/casebook/internal/paths"
+	"github.com/jameskrape/casebook/internal/paths"
 )
 
 // configFile is a client config file as read before a change.

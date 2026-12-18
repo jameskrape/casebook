@@ -3,7 +3,7 @@ package main
 import (
 	"testing"
 
-	"github.com/jameskbb/casebook/internal/demo"
+	"github.com/jameskrape/casebook/internal/demo"
 )
 
 func TestParseFlags(t *testing.T) {

@@ -6,7 +6,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/jameskbb/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/app"
 )
 
 func enumOf[T ~string](vs []T) []any { return anyValues(vs) }

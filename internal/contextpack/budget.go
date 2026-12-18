@@ -1,6 +1,6 @@
 package contextpack
 
-import "github.com/jameskbb/casebook/internal/domain"
+import "github.com/jameskrape/casebook/internal/domain"
 
 // shortenLevels are the byte caps statements and questions are cut to, in
 // order, once every optional section is gone.

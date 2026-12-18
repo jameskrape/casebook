@@ -22,7 +22,7 @@ CB_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 # Layout constants. Callers use them; lib.sh alone cannot see that use.
 # shellcheck disable=SC2034
 {
-  CB_MODULE="github.com/jameskbb/casebook"
+  CB_MODULE="github.com/jameskrape/casebook"
   # Executable names and the CLI's directory next to the desktop executable,
   # so the two never share a path. Windows: <dir>/Casebook.exe and
   # <dir>/bin/casebook.exe; macOS: Casebook.app/Contents/MacOS/Casebook and

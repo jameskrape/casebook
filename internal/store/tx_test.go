@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/jameskbb/casebook/internal/domain"
+	"github.com/jameskrape/casebook/internal/domain"
 )
 
 // holdWriteLock opens the file with the sqlite driver directly, takes one

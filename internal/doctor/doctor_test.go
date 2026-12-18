@@ -11,9 +11,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jameskbb/casebook/internal/app"
-	"github.com/jameskbb/casebook/internal/app/apptest"
-	"github.com/jameskbb/casebook/internal/integrations"
+	"github.com/jameskrape/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/app/apptest"
+	"github.com/jameskrape/casebook/internal/integrations"
 )
 
 // wantOrder is the fixed check order of every report.

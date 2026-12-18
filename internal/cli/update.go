@@ -6,20 +6,20 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/jameskbb/casebook/internal/update"
+	"github.com/jameskrape/casebook/internal/update"
 )
 
 // updatingGuideURL is the guide a person follows to replace their copy.
-const updatingGuideURL = "https://github.com/jameskbb/casebook/blob/main/docs/updating.md"
+const updatingGuideURL = "https://github.com/jameskrape/casebook/blob/main/docs/updating.md"
 
 const updateLong = `Ask GitHub for the latest Casebook release and print whether it is newer
 than this copy, with its release page and download link. It never downloads
 or installs anything; replacing your copy is your step, described in
-https://github.com/jameskbb/casebook/blob/main/docs/updating.md.
+https://github.com/jameskrape/casebook/blob/main/docs/updating.md.
 
 This is the one network request Casebook makes, and only when you run it: one
 request to GitHub's public releases API carrying no version, identifier or
-data (https://github.com/jameskbb/casebook/blob/main/docs/privacy.md). It
+data (https://github.com/jameskrape/casebook/blob/main/docs/privacy.md). It
 exits 1 when GitHub cannot be reached or lists no release.`
 
 // newUpdateCommand is casebook update. It calls internal/update directly,

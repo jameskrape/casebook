@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/jameskbb/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/app"
 
 	_ "modernc.org/sqlite" // raw lock holder in the busy test
 )

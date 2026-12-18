@@ -4,14 +4,14 @@
 // scripts/version.sh and the release workflow, so they always report the
 // same value. An unstamped build reports the main module version that Go
 // records in its build information when there is one (go install
-// github.com/jameskbb/casebook/cmd/casebook@v1.2.3 reports v1.2.3), and dev
+// github.com/jameskrape/casebook/cmd/casebook@v1.2.3 reports v1.2.3), and dev
 // otherwise (go run, go test, or a build with -buildvcs=false).
 //
 // The stamping flags are exactly:
 //
-//	-X github.com/jameskbb/casebook/internal/version.Version=<version>
-//	-X github.com/jameskbb/casebook/internal/version.Commit=<short sha>
-//	-X github.com/jameskbb/casebook/internal/version.Marker=casebook-version=<version>
+//	-X github.com/jameskrape/casebook/internal/version.Version=<version>
+//	-X github.com/jameskrape/casebook/internal/version.Commit=<short sha>
+//	-X github.com/jameskrape/casebook/internal/version.Marker=casebook-version=<version>
 //
 // This package imports only the standard library so any package in the
 // module may use it.

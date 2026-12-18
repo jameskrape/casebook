@@ -1,9 +1,9 @@
 // Check for updates fixtures (internal/update Result shapes).
 import type { UpdateCheck } from '../api/types'
 
-export const RELEASE_URL = 'https://github.com/jameskbb/casebook/releases/tag/v0.5.0'
+export const RELEASE_URL = 'https://github.com/jameskrape/casebook/releases/tag/v0.5.0'
 export const ASSET_URL =
-  'https://github.com/jameskbb/casebook/releases/download/v0.5.0/Casebook-v0.5.0-windows-amd64-portable.zip'
+  'https://github.com/jameskrape/casebook/releases/download/v0.5.0/Casebook-v0.5.0-windows-amd64-portable.zip'
 
 export const upToDate: UpdateCheck = {
   current: 'v0.5.0',
@@ -22,4 +22,4 @@ export const ahead: UpdateCheck = { ...upToDate, current: 'v0.6.0-rc.1', state: 
 export const unknownBuild: UpdateCheck = { ...upToDate, current: 'dev', state: 'unknown' }
 
 export const NO_RELEASE_MESSAGE =
-  'GitHub lists no release for jameskbb/casebook: the repository may be private, or no release is published yet'
+  'GitHub lists no release for jameskrape/casebook: the repository may be private, or no release is published yet'

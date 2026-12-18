@@ -7,7 +7,7 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/jameskbb/casebook/internal/integrations"
+	"github.com/jameskrape/casebook/internal/integrations"
 )
 
 // The Connect AI clients panel. ClientConnections is read-only: it shows the

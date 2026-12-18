@@ -20,7 +20,7 @@ import (
 )
 
 // Repo is the GitHub repository whose releases are checked.
-const Repo = "jameskbb/casebook"
+const Repo = "jameskrape/casebook"
 
 // ReleasesURL is the page listing every release, for a person to open.
 const ReleasesURL = "https://github.com/" + Repo + "/releases"
@@ -130,7 +130,7 @@ var (
 
 // Check asks GitHub for the latest release of Repo and compares it with
 // o.Current. It makes exactly one GET request, to
-// <BaseURL>/repos/jameskbb/casebook/releases/latest, reads at most 1 MiB of
+// <BaseURL>/repos/jameskrape/casebook/releases/latest, reads at most 1 MiB of
 // the response, and never follows anything else. The context cancels or
 // bounds the request in addition to the client's timeout.
 func Check(ctx context.Context, o Options) (Result, error) {

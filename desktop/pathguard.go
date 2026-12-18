@@ -7,7 +7,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/jameskbb/casebook/internal/paths"
+	"github.com/jameskrape/casebook/internal/paths"
 )
 
 // Path comparisons for the desktop safety rails: --seed-demo never touches

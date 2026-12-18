@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jameskbb/casebook/internal/app"
-	"github.com/jameskbb/casebook/internal/doctor"
+	"github.com/jameskrape/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/doctor"
 )
 
 // doctorFakes replaces doctorLookPath and doctorMCPCheck for one test: the

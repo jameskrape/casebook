@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jameskbb/casebook/internal/app"
-	"github.com/jameskbb/casebook/internal/app/apptest"
+	"github.com/jameskrape/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/app/apptest"
 )
 
 // The journey the desktop walks: a person adds one source they looked at and

@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jameskbb/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/app"
 )
 
 // TestAcceptanceScenario automates the acceptance walkthrough's steps 2 to

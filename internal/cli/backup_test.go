@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/jameskbb/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/app"
 )
 
 // runTerminal runs casebook like runCLI but lets the test say whether stdin

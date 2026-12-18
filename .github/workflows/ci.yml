@@ -84,7 +84,7 @@ jobs:
         if: runner.os == 'Linux'
         run: scripts/build-cli.sh
 
-      # What `go install github.com/jameskbb/casebook/cmd/casebook@latest`
+      # What `go install github.com/jameskrape/casebook/cmd/casebook@latest`
       # does: a CGO-free build of cmd/casebook with no -ldflags. The
       # unstamped binary must still start and report a version.
       - name: go install path

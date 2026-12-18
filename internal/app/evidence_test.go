@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/jameskbb/casebook/internal/app"
-	"github.com/jameskbb/casebook/internal/app/apptest"
+	"github.com/jameskrape/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/app/apptest"
 )
 
 const rawSentinel = "RAW-DETAIL-SENTINEL-7f3a"

@@ -24,7 +24,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/jameskbb/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/app"
 )
 
 // FeaturedRef is the question the README images show.

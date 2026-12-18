@@ -25,7 +25,7 @@ usage: scripts/version.sh version|commit|numeric|marker|ldflags
   commit   short commit (CASEBOOK_COMMIT, git rev-parse --short HEAD, or empty)
   numeric  MAJOR.MINOR.PATCH taken from the version, else 0.0.0
   marker   casebook-version=<version>, stamped into internal/version.Marker
-  ldflags  -X flags for github.com/jameskbb/casebook/internal/version
+  ldflags  -X flags for github.com/jameskrape/casebook/internal/version
 EOF
 }
 

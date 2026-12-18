@@ -3,7 +3,7 @@ package main
 import (
 	"errors"
 
-	"github.com/jameskbb/casebook/internal/integrations"
+	"github.com/jameskrape/casebook/internal/integrations"
 )
 
 // Connect an AI tool without a terminal. ConnectClient does what the

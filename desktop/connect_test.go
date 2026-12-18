@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jameskbb/casebook/internal/integrations"
+	"github.com/jameskrape/casebook/internal/integrations"
 )
 
 // connectDesktop is clientsDesktop with a CLI file on disk, so a connected

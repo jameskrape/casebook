@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/jameskbb/casebook/internal/domain"
+	"github.com/jameskrape/casebook/internal/domain"
 )
 
 // LinkTarget names the kind of record evidence links attach to. Table and

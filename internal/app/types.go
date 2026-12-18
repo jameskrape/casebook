@@ -1,8 +1,8 @@
 package app
 
 import (
-	"github.com/jameskbb/casebook/internal/contextpack"
-	"github.com/jameskbb/casebook/internal/domain"
+	"github.com/jameskrape/casebook/internal/contextpack"
+	"github.com/jameskrape/casebook/internal/domain"
 )
 
 // This file re-exports internal/domain and internal/contextpack so surfaces

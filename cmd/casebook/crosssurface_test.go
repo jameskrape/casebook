@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jameskbb/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/app"
 )
 
 // recordRefPattern finds record refs (E, C, H, Q) in rendered text.

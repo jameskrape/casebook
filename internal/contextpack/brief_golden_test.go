@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/jameskbb/casebook/internal/app"
-	"github.com/jameskbb/casebook/internal/app/apptest"
-	"github.com/jameskbb/casebook/internal/demo"
+	"github.com/jameskrape/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/app/apptest"
+	"github.com/jameskrape/casebook/internal/demo"
 )
 
 // demoNow is the fixed "now" the demo is seeded against; the brief carries

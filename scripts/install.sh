@@ -3,7 +3,7 @@
 # Install the casebook command line tool (which also serves MCP) from the
 # latest GitHub release:
 #
-#   curl -fsSL https://raw.githubusercontent.com/jameskbb/casebook/main/scripts/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/jameskrape/casebook/main/scripts/install.sh | sh
 #
 # It detects the OS (Linux or macOS) and CPU (amd64 or arm64), downloads
 # casebook-cli-<version>-<os>-<arch>.tar.gz and SHA256SUMS.txt from the
@@ -25,7 +25,7 @@
 
 set -eu
 
-REPO="jameskbb/casebook"
+REPO="jameskrape/casebook"
 GITHUB="https://github.com"
 
 say() {

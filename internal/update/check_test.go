@@ -11,24 +11,24 @@ import (
 	"testing"
 	"time"
 
-	"github.com/jameskbb/casebook/internal/update"
+	"github.com/jameskrape/casebook/internal/update"
 )
 
 // release is a minimal GitHub "latest release" answer for v0.5.0 with every
 // asset the release workflow publishes that a check can point at.
 const release = `{
   "tag_name": "v0.5.0",
-  "html_url": "https://github.com/jameskbb/casebook/releases/tag/v0.5.0",
+  "html_url": "https://github.com/jameskrape/casebook/releases/tag/v0.5.0",
   "published_at": "2026-10-01T12:00:00Z",
   "draft": false,
   "prerelease": false,
   "body": "ignored",
   "assets": [
-    {"name": "Casebook-v0.5.0-windows-amd64-portable.zip", "browser_download_url": "https://github.com/jameskbb/casebook/releases/download/v0.5.0/win-amd64.zip", "size": 111},
-    {"name": "Casebook-v0.5.0-windows-arm64-portable.zip", "browser_download_url": "https://github.com/jameskbb/casebook/releases/download/v0.5.0/win-arm64.zip", "size": 112},
-    {"name": "Casebook-v0.5.0-macos-universal.dmg", "browser_download_url": "https://github.com/jameskbb/casebook/releases/download/v0.5.0/mac.dmg", "size": 222},
-    {"name": "casebook-cli-v0.5.0-linux-arm64.tar.gz", "browser_download_url": "https://github.com/jameskbb/casebook/releases/download/v0.5.0/linux-arm64.tgz", "size": 333},
-    {"name": "casebook-cli-v0.5.0-windows-amd64.zip", "browser_download_url": "https://github.com/jameskbb/casebook/releases/download/v0.5.0/cli-win.zip", "size": 444}
+    {"name": "Casebook-v0.5.0-windows-amd64-portable.zip", "browser_download_url": "https://github.com/jameskrape/casebook/releases/download/v0.5.0/win-amd64.zip", "size": 111},
+    {"name": "Casebook-v0.5.0-windows-arm64-portable.zip", "browser_download_url": "https://github.com/jameskrape/casebook/releases/download/v0.5.0/win-arm64.zip", "size": 112},
+    {"name": "Casebook-v0.5.0-macos-universal.dmg", "browser_download_url": "https://github.com/jameskrape/casebook/releases/download/v0.5.0/mac.dmg", "size": 222},
+    {"name": "casebook-cli-v0.5.0-linux-arm64.tar.gz", "browser_download_url": "https://github.com/jameskrape/casebook/releases/download/v0.5.0/linux-arm64.tgz", "size": 333},
+    {"name": "casebook-cli-v0.5.0-windows-amd64.zip", "browser_download_url": "https://github.com/jameskrape/casebook/releases/download/v0.5.0/cli-win.zip", "size": 444}
   ]
 }`
 
@@ -77,7 +77,7 @@ func TestCheckRequest(t *testing.T) {
 	if r.Method != http.MethodGet {
 		t.Errorf("method = %s", r.Method)
 	}
-	if r.URL.Path != "/repos/jameskbb/casebook/releases/latest" || r.URL.RawQuery != "" {
+	if r.URL.Path != "/repos/jameskrape/casebook/releases/latest" || r.URL.RawQuery != "" {
 		t.Errorf("path = %s?%s", r.URL.Path, r.URL.RawQuery)
 	}
 	want := map[string]string{
@@ -120,7 +120,7 @@ func TestCheckStates(t *testing.T) {
 		if res.Current != c.current || res.Latest != "v0.5.0" {
 			t.Errorf("%s: current %q latest %q", c.current, res.Current, res.Latest)
 		}
-		if res.ReleaseURL != "https://github.com/jameskbb/casebook/releases/tag/v0.5.0" {
+		if res.ReleaseURL != "https://github.com/jameskrape/casebook/releases/tag/v0.5.0" {
 			t.Errorf("release url %q", res.ReleaseURL)
 		}
 		if !res.PublishedAt.Equal(time.Date(2026, 10, 1, 12, 0, 0, 0, time.UTC)) {
@@ -138,12 +138,12 @@ func TestCheckAsset(t *testing.T) {
 		goos, goarch string
 		want         *update.Asset
 	}{
-		{update.FlavorDesktop, "windows", "amd64", &update.Asset{Name: "Casebook-v0.5.0-windows-amd64-portable.zip", URL: "https://github.com/jameskbb/casebook/releases/download/v0.5.0/win-amd64.zip", SizeBytes: 111}},
-		{update.FlavorDesktop, "windows", "arm64", &update.Asset{Name: "Casebook-v0.5.0-windows-arm64-portable.zip", URL: "https://github.com/jameskbb/casebook/releases/download/v0.5.0/win-arm64.zip", SizeBytes: 112}},
-		{update.FlavorDesktop, "darwin", "arm64", &update.Asset{Name: "Casebook-v0.5.0-macos-universal.dmg", URL: "https://github.com/jameskbb/casebook/releases/download/v0.5.0/mac.dmg", SizeBytes: 222}},
+		{update.FlavorDesktop, "windows", "amd64", &update.Asset{Name: "Casebook-v0.5.0-windows-amd64-portable.zip", URL: "https://github.com/jameskrape/casebook/releases/download/v0.5.0/win-amd64.zip", SizeBytes: 111}},
+		{update.FlavorDesktop, "windows", "arm64", &update.Asset{Name: "Casebook-v0.5.0-windows-arm64-portable.zip", URL: "https://github.com/jameskrape/casebook/releases/download/v0.5.0/win-arm64.zip", SizeBytes: 112}},
+		{update.FlavorDesktop, "darwin", "arm64", &update.Asset{Name: "Casebook-v0.5.0-macos-universal.dmg", URL: "https://github.com/jameskrape/casebook/releases/download/v0.5.0/mac.dmg", SizeBytes: 222}},
 		{update.FlavorDesktop, "linux", "amd64", nil},
-		{update.FlavorCLI, "linux", "arm64", &update.Asset{Name: "casebook-cli-v0.5.0-linux-arm64.tar.gz", URL: "https://github.com/jameskbb/casebook/releases/download/v0.5.0/linux-arm64.tgz", SizeBytes: 333}},
-		{update.FlavorCLI, "windows", "amd64", &update.Asset{Name: "casebook-cli-v0.5.0-windows-amd64.zip", URL: "https://github.com/jameskbb/casebook/releases/download/v0.5.0/cli-win.zip", SizeBytes: 444}},
+		{update.FlavorCLI, "linux", "arm64", &update.Asset{Name: "casebook-cli-v0.5.0-linux-arm64.tar.gz", URL: "https://github.com/jameskrape/casebook/releases/download/v0.5.0/linux-arm64.tgz", SizeBytes: 333}},
+		{update.FlavorCLI, "windows", "amd64", &update.Asset{Name: "casebook-cli-v0.5.0-windows-amd64.zip", URL: "https://github.com/jameskrape/casebook/releases/download/v0.5.0/cli-win.zip", SizeBytes: 444}},
 		// The fixture has no darwin CLI archive: a missing asset is nil, not an error.
 		{update.FlavorCLI, "darwin", "arm64", nil},
 	}
@@ -167,7 +167,7 @@ func TestCheckAsset(t *testing.T) {
 
 func TestCheckAssetOffGitHubIsDropped(t *testing.T) {
 	body := strings.Replace(release,
-		"https://github.com/jameskbb/casebook/releases/download/v0.5.0/win-amd64.zip",
+		"https://github.com/jameskrape/casebook/releases/download/v0.5.0/win-amd64.zip",
 		"https://example.test/win-amd64.zip", 1)
 	s := newServer(t, 200, nil, body)
 	res, err := update.Check(context.Background(), opts(s, "v0.4.0", update.FlavorDesktop, "windows", "amd64"))
@@ -239,7 +239,7 @@ func TestCheckErrors(t *testing.T) {
 		text     []string
 	}{
 		{"not found", 404, nil, `{"message":"Not Found"}`, update.ErrNoRelease,
-			[]string{"GitHub lists no release for jameskbb/casebook", "the repository may be private, or no release is published yet"}},
+			[]string{"GitHub lists no release for jameskrape/casebook", "the repository may be private, or no release is published yet"}},
 		{"forbidden", 403, nil, `{"message":"API rate limit exceeded for 1.2.3.4."}`, update.ErrRateLimited,
 			[]string{"rate limiting", "API rate limit exceeded"}},
 		{"forbidden no json", 403, nil, `nope`, update.ErrRateLimited, []string{"rate limiting"}},
@@ -358,7 +358,7 @@ func TestCheckCancelled(t *testing.T) {
 func TestCheckReportsAssetURLWithoutFetching(t *testing.T) {
 	// The asset URL is reported, never fetched: a release with a download
 	// link still produces exactly one request, to the release endpoint.
-	const link = "https://github.com/jameskbb/casebook/releases/download/v0.5.0/casebook-cli-v0.5.0-linux-amd64.tar.gz"
+	const link = "https://github.com/jameskrape/casebook/releases/download/v0.5.0/casebook-cli-v0.5.0-linux-amd64.tar.gz"
 	s := newServer(t, 200, nil, `{"tag_name":"v0.5.0","assets":[{"name":"casebook-cli-v0.5.0-linux-amd64.tar.gz","browser_download_url":"`+link+`","size":1}]}`)
 	res, err := update.Check(context.Background(), opts(s, "v0.4.0", update.FlavorCLI, "linux", "amd64"))
 	if err != nil {
@@ -367,7 +367,7 @@ func TestCheckReportsAssetURLWithoutFetching(t *testing.T) {
 	if res.Asset == nil || res.Asset.URL != link {
 		t.Errorf("asset %+v", res.Asset)
 	}
-	if got := s.last.Load(); got == nil || got.URL.Path != "/repos/jameskbb/casebook/releases/latest" {
+	if got := s.last.Load(); got == nil || got.URL.Path != "/repos/jameskrape/casebook/releases/latest" {
 		t.Errorf("request path %v, want the release endpoint", got)
 	}
 	if n := s.count.Load(); n != 1 {
@@ -381,7 +381,7 @@ func TestCheckNotFoundMessage(t *testing.T) {
 	// CLI and the desktop app print it as is.
 	s := newServer(t, 404, nil, `{"message":"Not Found"}`)
 	_, err := update.Check(context.Background(), opts(s, "v0.4.0", update.FlavorDesktop, "windows", "amd64"))
-	want := "GitHub lists no release for jameskbb/casebook: the repository may be private, or no release is published yet"
+	want := "GitHub lists no release for jameskrape/casebook: the repository may be private, or no release is published yet"
 	if err == nil || err.Error() != want {
 		t.Errorf("error %v, want %q", err, want)
 	}

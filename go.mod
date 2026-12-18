@@ -1,4 +1,4 @@
-module github.com/jameskbb/casebook
+module github.com/jameskrape/casebook
 
 go 1.27
 

@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/jameskbb/casebook/internal/paths"
+	"github.com/jameskrape/casebook/internal/paths"
 )
 
 // HookStateFile is the checkpoint hook's state file in the data directory.

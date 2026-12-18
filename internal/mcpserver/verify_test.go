@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/jameskbb/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/app"
 )
 
 // TestAICannotMarkHumanVerified pins the only-people rule at the MCP surface: no tool

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jameskbb/casebook/internal/app/apptest"
+	"github.com/jameskrape/casebook/internal/app/apptest"
 )
 
 // TestImportedMarked proves rows copied from an imported file are marked in

@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/jameskbb/casebook/internal/app"
-	"github.com/jameskbb/casebook/internal/app/apptest"
+	"github.com/jameskrape/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/app/apptest"
 )
 
 func mustAddQuestion(t *testing.T, a *app.App, actor app.Actor, invRef, text string) app.Question {

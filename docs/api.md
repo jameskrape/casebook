@@ -27,7 +27,7 @@ Contents:
 
 ## 1. Purpose and rules
 
-- `internal/app` is the only API. Surfaces import `github.com/jameskbb/casebook/internal/app` and, only to show or locate data files, `internal/paths`.
+- `internal/app` is the only API. Surfaces import `github.com/jameskrape/casebook/internal/app` and, only to show or locate data files, `internal/paths`.
 - Surfaces never import `internal/store`, `internal/domain` or `internal/contextpack`. Every DTO, enum, constant, error and helper a surface needs is re-exported from `internal/app` as an alias (`app.Evidence`, `app.ConfidenceHigh`, `app.ErrNotFound`, `app.Pack`, ...).
 - `internal/app/boundary_test.go` (`TestPackageBoundaries`) enforces this for every `.go` file in the module, including files added by later phases: only `internal/app` (not `internal/app/apptest`) and `internal/store` may import `internal/store`; only `internal/app`, `internal/store` and `internal/contextpack` may import `internal/domain`; only `internal/app` may import `internal/contextpack`; nothing imports `internal/deps`.
 - Business logic lives in `internal/app`. A surface validates nothing the engine already validates; it passes user input through and maps the returned error (section 6).
@@ -810,7 +810,7 @@ The file is never swapped, so other processes that hold the database open see ei
 
 ## 17. Test fixture (apptest)
 
-`github.com/jameskbb/casebook/internal/app/apptest` is importable by tests in every package (it imports only `internal/app`).
+`github.com/jameskrape/casebook/internal/app/apptest` is importable by tests in every package (it imports only `internal/app`).
 
 ```go
 var FixedTime = time.Date(2026, 1, 15, 9, 0, 0, 0, time.UTC)

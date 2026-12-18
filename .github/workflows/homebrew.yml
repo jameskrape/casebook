@@ -1,13 +1,13 @@
 name: Homebrew tap
 
-# Updates Formula/casebook.rb in jameskbb/homebrew-tap when a maintainer
+# Updates Formula/casebook.rb in jameskrape/homebrew-tap when a maintainer
 # publishes a release (the release workflow only drafts it, and a draft's
-# assets get public download URLs only when it is published), so `brew install jameskbb/tap/casebook`
+# assets get public download URLs only when it is published), so `brew install jameskrape/tap/casebook`
 # installs the new version. Prereleases are skipped.
 #
 # Optional secret (repository Settings, Secrets and variables, Actions):
 #   HOMEBREW_TAP_TOKEN  a fine-grained personal access token with Contents
-#                       read and write on jameskbb/homebrew-tap only
+#                       read and write on jameskrape/homebrew-tap only
 # Without it the job prints a notice and succeeds; the maintainer can then
 # update the tap by hand (docs/building-releases.md). The token reaches only
 # the one step that writes to the tap, through the GitHub CLI, so no
@@ -40,11 +40,11 @@ jobs:
     timeout-minutes: 10
     env:
       HAS_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN != '' }}
-      TAP_REPO: jameskbb/homebrew-tap
+      TAP_REPO: jameskrape/homebrew-tap
     steps:
       - name: Tap update skipped
         if: env.HAS_TAP_TOKEN != 'true'
-        run: echo "::notice::Homebrew tap update skipped (HOMEBREW_TAP_TOKEN is not set); update Formula/casebook.rb in jameskbb/homebrew-tap by hand, see docs/building-releases.md"
+        run: echo "::notice::Homebrew tap update skipped (HOMEBREW_TAP_TOKEN is not set); update Formula/casebook.rb in jameskrape/homebrew-tap by hand, see docs/building-releases.md"
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: env.HAS_TAP_TOKEN == 'true'

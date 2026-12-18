@@ -3,7 +3,7 @@ package main
 import (
 	"testing"
 
-	"github.com/jameskbb/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/app"
 )
 
 // TestDeleteBindings drives the delete bindings: the guards come back

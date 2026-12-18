@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/jameskbb/casebook/internal/app"
-	"github.com/jameskbb/casebook/internal/app/apptest"
-	"github.com/jameskbb/casebook/internal/integrations"
+	"github.com/jameskrape/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/app/apptest"
+	"github.com/jameskrape/casebook/internal/integrations"
 )
 
 // Real-world proof: real Claude Code and Codex sessions read the seeded

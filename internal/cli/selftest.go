@@ -6,7 +6,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/jameskbb/casebook/internal/doctor"
+	"github.com/jameskrape/casebook/internal/doctor"
 )
 
 // selfTestOutput is `casebook mcp --self-test --json`.

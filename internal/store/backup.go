@@ -15,7 +15,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/jameskbb/casebook/internal/domain"
+	"github.com/jameskrape/casebook/internal/domain"
 )
 
 // Backup support: VACUUM INTO snapshots and strict read-only

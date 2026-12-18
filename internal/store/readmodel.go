@@ -4,7 +4,7 @@ import (
 	"context"
 	"strings"
 
-	"github.com/jameskbb/casebook/internal/domain"
+	"github.com/jameskrape/casebook/internal/domain"
 )
 
 // SummaryQuery selects investigations for ListInvestigationSummaries.

@@ -6,9 +6,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/jameskbb/casebook/internal/app"
-	"github.com/jameskbb/casebook/internal/update"
-	"github.com/jameskbb/casebook/internal/version"
+	"github.com/jameskrape/casebook/internal/app"
+	"github.com/jameskrape/casebook/internal/update"
+	"github.com/jameskrape/casebook/internal/version"
 )
 
 // Desktop is the Go side of the Wails bindings. Every exported method
